@@ -1,0 +1,16 @@
+# ── Fuzzer Config: Header value fuzzing ───────────────────
+
+name: "Header Fuzz"
+
+request:
+  url: "https://example.com/api/resource"
+  method: GET
+  headers:
+    User-Agent: "{{FUZZ}}"
+    # Authorization: "Bearer {{TOKEN}}"
+  fuzz_encoding: none
+
+settings:
+  skip_tls_verify: false
+  timeout: 30
+  delay: 0

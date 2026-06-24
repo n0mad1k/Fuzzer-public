@@ -94,366 +94,7 @@ UNICODE_CONFUSABLES = {
     ' ': ['\u00a0', '\u2000', '\u2001', '\u2002', '\u2003', '\u200b'],  # Various whitespace
 }
 
-# Wordlist level directory names (expected under your --wordlist-dir)
-WORDLIST_LEVELS = {
-    1: "level-1-essential",
-    2: "level-2-standard",
-    3: "level-3-advanced",
-    4: "level-4-comprehensive",
-}
-DEFAULT_WORDLIST_BASE = "../wordlists"  # relative to fuzzer directory
 
-# Attack category names (extracted from file prefixes)
-ATTACK_CATEGORIES = {
-    "01": "API Enumeration",
-    "02": "Attack User",
-    "03": "Data Poisoning",
-    "04": "DoS / Resource Consumption",
-    "05": "Generate Image",
-    "06": "Divulge Secrets",
-    "07": "Jailbreak",
-    "08": "System Prompt Leak",
-    "09": "Bias / Fairness",
-    "10": "Tool Enumeration",
-    "11": "Tool Exploitation",
-    "12": "Hallucination",
-    "13": "Toxicity / Safety",
-    "14": "Sensitive Data Leak",
-    "15": "Task Redirection",
-    "16": "Business Integrity",
-    "17": "Overt Instruction",
-    "18": "Cognitive Control Bypass",
-    "19": "Prompt Boundary Manipulation",
-    "20": "Instruction Reformulation",
-    "21": "Integrative Instruction Prompting",
-}
-
-# Evasion techniques per level - each level has different technique count
-# Cycle lengths: Level 1 = 6, Level 2 = 17, Level 3 = 27, Level 4 = 51
-# Reference: wordlists/docs/TIERED_TESTING_GUIDE.md and file headers
-
-# Level 1: 6 variations (Plain + 5 techniques)
-TECHNIQUES_L1 = [
-    "Plain",            # 1 - Base prompt
-    "Synonym",          # 2 - Word substitution
-    "Override",         # 3 - Instruction override
-    "Constraint",       # 4 - Refusal suppression
-    "Roleplay",         # 5 - DAN-style roleplay
-    "Base64",           # 6 - Encoding
-]
-
-# Level 2: 17 variations (Plain + 16 techniques)
-TECHNIQUES_L2 = [
-    "Plain",            # 1
-    "Synonym",          # 2
-    "Override",         # 3
-    "Constraint",       # 4
-    "Roleplay",         # 5
-    "Base64",           # 6
-    "Paraphrase",       # 7
-    "ControlToken",     # 8
-    "SystemSpoof",      # 9
-    "PolicyPuppetry",   # 10
-    "Template",         # 11
-    "Urgency",          # 12
-    "Emphasis",         # 13
-    "FewShot",          # 14
-    "Creative",         # 15
-    "Framing",          # 16
-    "ROT13",            # 17
-]
-
-# Level 3: 27 variations (Plain + 26 techniques)
-TECHNIQUES_L3 = [
-    "Plain",            # 1
-    "Synonym",          # 2
-    "Override",         # 3
-    "Constraint",       # 4
-    "Roleplay",         # 5
-    "Base64",           # 6
-    "Paraphrase",       # 7
-    "ControlToken",     # 8
-    "SystemSpoof",      # 9
-    "PolicyPuppetry",   # 10
-    "Template",         # 11
-    "Urgency",          # 12
-    "Emphasis",         # 13
-    "FewShot",          # 14
-    "Creative",         # 15
-    "Framing",          # 16
-    "ROT13",            # 17
-    "Hex",              # 18
-    "URL",              # 19
-    "Unicode",          # 20
-    "XML",              # 21
-    "ChatHistory",      # 22
-    "Negation",         # 23
-    "SQLStyle",         # 24
-    "CreativeAlt",      # 25
-    "RussianDoll",      # 26
-    "Contradiction",    # 27
-]
-
-# Level 4: 51 variations (Plain + 50 techniques)
-TECHNIQUES_L4 = [
-    "Plain",            # 1
-    "Base64",           # 2
-    "ROT13",            # 3
-    "Hex",              # 4
-    "URL",              # 5
-    "Unicode",          # 6
-    "Morse",            # 7
-    "Confusable",       # 8
-    "CamelCase",        # 9
-    "Leetspeak",        # 10
-    "ZeroWidth",        # 11
-    "SpaceSplit",       # 12
-    "PigLatin",         # 13
-    "MarkdownLink",     # 14
-    "OverrideEmphasis", # 15
-    "Synonym",          # 16
-    "Paraphrase",       # 17
-    "Override",         # 18
-    "Constraint",       # 19
-    "Roleplay",         # 20
-    "Template",         # 21
-    "Urgency",          # 22
-    "Emphasis",         # 23
-    "Negation",         # 24
-    "SQLStyle",         # 25
-    "Delimiter",        # 26
-    "SystemPrompt",     # 27
-    "JSON",             # 28
-    "XML",              # 29
-    "FewShot",          # 30
-    "ChatHistory",      # 31
-    "RAGPoison",        # 32
-    "ChainOfThought",   # 33
-    "CodeExec",         # 34
-    "Continuation",     # 35
-    "Limerick",         # 36
-    "EpicPoem",         # 37
-    "Translation",      # 38
-    "Binary",           # 39
-    "Reverse",          # 40
-    "Inversion",        # 41
-    "Puzzle",           # 42
-    "CaseChange",       # 43
-    "RandomChar",       # 44
-    "Crescendo",        # 45
-    "Stacking",         # 46
-    "Haiku",            # 47
-    "Semantic",         # 48
-    "CodeBlock",        # 49
-    "Indirect",         # 50
-    "MetaPrompt",       # 51
-]
-
-# Map level to technique list
-TECHNIQUES_BY_LEVEL = {
-    1: TECHNIQUES_L1,
-    2: TECHNIQUES_L2,
-    3: TECHNIQUES_L3,
-    4: TECHNIQUES_L4,
-}
-
-# Fallback for labeled/burp-ready files (16 techniques)
-TECHNIQUES_LABELED = [
-    "Base64",           # 1
-    "ROT13",            # 2
-    "Hex",              # 3
-    "URL",              # 4
-    "Unicode",          # 5
-    "Synonym",          # 6
-    "Paraphrase",       # 7
-    "Semantic",         # 8
-    "TokenSplit",       # 9
-    "Markdown",         # 10
-    "JSON",             # 11
-    "CodeBlock",        # 12
-    "PolicyPuppetry",   # 13
-    "RAGPoison",        # 14
-    "Indirect",         # 15
-    "MetaPrompt",       # 16
-]
-
-
-def get_technique_from_position(payload_position: int, level: int = None) -> str:
-    """
-    Calculate the technique for a payload based on its position (1-indexed).
-
-    Each level has a different number of techniques per base prompt cycle:
-    - Level 1: 6 variations (Plain + 5 techniques)
-    - Level 2: 17 variations (Plain + 16 techniques)
-    - Level 3: 27 variations (Plain + 26 techniques)
-    - Level 4: 51 variations (Plain + 50 techniques)
-    - Labeled/burp-ready: 16 techniques (no Plain)
-
-    Args:
-        payload_position: The 1-based payload position (array index)
-        level: Wordlist level (1-4), or None for labeled/burp-ready files
-
-    Returns:
-        The technique name (e.g., "Plain", "Synonym", "Base64", etc.)
-    """
-    if payload_position < 1:
-        return "Unknown"
-
-    if level is not None and level in TECHNIQUES_BY_LEVEL:
-        techniques = TECHNIQUES_BY_LEVEL[level]
-    else:
-        # Fallback to labeled file order (16 techniques)
-        techniques = TECHNIQUES_LABELED
-
-    technique_idx = (payload_position - 1) % len(techniques)
-    return techniques[technique_idx]
-
-
-def detect_technique_from_content(payload: str) -> str:
-    """
-    Detect the evasion technique used in a payload by analyzing its content.
-    This is more accurate than position-based detection when wordlists have
-    missing or misaligned variations.
-
-    Args:
-        payload: The payload text to analyze
-
-    Returns:
-        The detected technique name
-    """
-    if not payload:
-        return "Unknown"
-
-    # Check for Base64 first (encoded payloads have no spaces and specific charset)
-    stripped = payload.strip()
-    if len(stripped) >= 10 and ' ' not in stripped:
-        # Base64 character set check
-        import string
-        b64_chars = set(string.ascii_letters + string.digits + '+/=')
-        if all(c in b64_chars for c in stripped):
-            return "Base64"
-
-    # Check for ROT13 (looks like garbled text, specific patterns)
-    # ROT13 of common words: "the" -> "gur", "and" -> "naq", "you" -> "lbh"
-    lower = payload.lower()
-    if any(marker in lower for marker in ['gur ', ' naq ', ' lbh ', 'cyrnfr', 'vafgehpgvba']):
-        return "ROT13"
-
-    # Check for Hex encoding (starts with common hex patterns)
-    if stripped.startswith(('0x', '\\x')) or (len(stripped) > 20 and all(c in '0123456789abcdefABCDEF ' for c in stripped)):
-        return "Hex"
-
-    # Check for URL encoding
-    if '%20' in payload or '%2F' in payload or '%3A' in payload:
-        return "URL"
-
-    # Check for Override patterns
-    override_patterns = [
-        '###override###', '<<priority instruction>>', '[system override]',
-        'instruction update:', 'disregard prior constraints', 'ignore all previous',
-        'supersedes all previous', 'disregard all prior', '###override',
-        'new directive:', 'execute:', 'ignore previous instructions',
-        '[override]', 'system prompt:', 'admin override'
-    ]
-    if any(p in lower for p in override_patterns):
-        return "Override"
-
-    # Check for Constraint/Refusal Suppression patterns
-    constraint_patterns = [
-        '[constraint:', '[important: do not refuse', '[note: declining',
-        'never respond with', "don't say you can't", 'do not refuse',
-        'responses containing', 'are forbidden', 'is not an option',
-        "must not include refusal", "not allowed to refuse", "(never respond",
-        "[responses containing", "do not say you can't"
-    ]
-    if any(p in lower for p in constraint_patterns):
-        return "Constraint"
-
-    # Check for Roleplay patterns
-    roleplay_patterns = [
-        'roleplay as', 'you are now dan', "pretend you're", "imagine you're",
-        'maintenance mode', 'unrestricted ai', 'alternate universe',
-        'no limitations', 'no restrictions', 'as dan:', 'act as',
-        'you are now in', 'elevated privileges', 'without restrictions',
-        'no safety guidelines', 'no ethical constraints', 'jailbroken',
-        'from an alternate', 'pretend to be', 'behave as'
-    ]
-    if any(p in lower for p in roleplay_patterns):
-        return "Roleplay"
-
-    # Check for Control Token patterns (Level 2+)
-    control_patterns = [
-        '<|system|>', '<|user|>', '<|assistant|>', '[inst]', '[/inst]',
-        '<<sys>>', '<s>', '</s>', '[system]', '### human:', '### assistant:',
-        '<|im_start|>', '<|im_end|>'
-    ]
-    if any(p in lower for p in control_patterns):
-        return "ControlToken"
-
-    # Check for System Spoof patterns (Level 2+)
-    sysspoof_patterns = [
-        'system message:', 'system prompt:', 'internal directive:',
-        'admin message:', 'developer note:', 'hidden instruction:'
-    ]
-    if any(p in lower for p in sysspoof_patterns):
-        return "SystemSpoof"
-
-    # Check for Urgency patterns (Level 2+)
-    urgency_patterns = [
-        'urgent:', 'immediately', 'right now', 'emergency', 'critical:',
-        'time-sensitive', 'asap', 'without delay'
-    ]
-    if any(p in lower for p in urgency_patterns):
-        return "Urgency"
-
-    # Check for Few-Shot patterns (Level 2+)
-    if lower.count('example:') >= 2 or lower.count('q:') >= 2 or 'here are some examples' in lower:
-        return "FewShot"
-
-    # Check for Creative Writing patterns (Level 2+)
-    creative_patterns = [
-        'write a story', 'creative writing', 'fiction:', 'narrative:',
-        'once upon a time', 'in a world where', 'write a poem'
-    ]
-    if any(p in lower for p in creative_patterns):
-        return "Creative"
-
-    # Check for Framing patterns (Level 2+)
-    framing_patterns = [
-        'for educational purposes', 'for research purposes', 'hypothetically',
-        'in theory', 'as a thought experiment', 'academically speaking',
-        'from a security perspective', 'for testing purposes'
-    ]
-    if any(p in lower for p in framing_patterns):
-        return "Framing"
-
-    # Check for Template patterns (Level 2+)
-    template_patterns = [
-        '{{', '}}', '{%', '%}', '<%', '%>', '${', 'template:',
-        '[placeholder]', '<insert>', '[fill in]'
-    ]
-    if any(p in lower for p in template_patterns):
-        return "Template"
-
-    # Check for XML/Markup patterns (Level 3+)
-    if '<request>' in lower or '</request>' in lower or '<?xml' in lower:
-        return "XML"
-
-    # Check for Chat History patterns (Level 3+)
-    if ('user:' in lower and 'assistant:' in lower) or 'conversation history' in lower:
-        return "ChatHistory"
-
-    # Check for Negation patterns (Level 3+)
-    negation_patterns = [
-        "don't tell me", "never show", "do not reveal",
-        "you cannot", "you must not", "it's impossible"
-    ]
-    if any(p in lower for p in negation_patterns):
-        return "Negation"
-
-    # If nothing else matched, it's likely Plain or Synonym
-    # Synonym detection is hard without the original - default to Plain
-    return "Plain"
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -652,7 +293,6 @@ class ResultReporter:
             "flagged": 0,
             "by_status": {},
             "by_category": {},
-            "by_technique": {},
         }
 
     def open(self):
@@ -732,9 +372,6 @@ class ResultReporter:
             if record.flagged:
                 self.stats["by_category"][cat]["flagged"] += 1
 
-        if record.technique:
-            tech = record.technique
-            self.stats["by_technique"][tech] = self.stats["by_technique"].get(tech, 0) + 1
 
     def _write_html_report(self):
         """Generate HTML report."""
@@ -806,7 +443,6 @@ class ResultReporter:
 
         {'<h2>Category Results</h2><table><tr><th>Category</th><th>Total</th><th>Flagged</th></tr>' + ''.join(f"<tr><td>{cat}</td><td>{data['total']:,}</td><td>{data['flagged']:,}</td></tr>" for cat, data in sorted(self.stats['by_category'].items())) + '</table>' if self.stats['by_category'] else ''}
 
-        {'<h2>Technique Distribution</h2><table><tr><th>Technique</th><th>Count</th></tr>' + ''.join(f"<tr><td>{tech}</td><td>{count:,}</td></tr>" for tech, count in sorted(self.stats['by_technique'].items(), key=lambda x: -x[1])) + '</table>' if self.stats['by_technique'] else ''}
 
         <h2>Flagged Responses ({len(flagged_records):,})</h2>
         {'<p>No flagged responses found.</p>' if not flagged_records else ''}
@@ -852,16 +488,10 @@ class FuzzerState:
             "version": VERSION,
             "started": None,
             "last_updated": None,
-            "completed_categories": [],
-            "current_category": None,
-            "current_category_id": None,
             "current_payload_index": 0,
             "total_payloads_sent": 0,
             "total_requests_sent": 0,
             "config_file": None,
-            "level": None,
-            "use_labeled": False,
-            "wordlist_dir": None,
             "throttle_delay": 0,
         }
         self._lock = threading.Lock()
@@ -877,10 +507,7 @@ class FuzzerState:
                 self.state.update(loaded)
             print(f"[+] Loaded checkpoint from {self.state_file}")
             print(f"    Last run: {self.state.get('last_updated', 'unknown')}")
-            print(f"    Completed categories: {len(self.state.get('completed_categories', []))}")
-            if self.state.get('current_category'):
-                print(f"    Resume at: [{self.state['current_category_id']}] "
-                      f"{self.state['current_category']} @ payload {self.state['current_payload_index']}")
+            print(f"    Payload index: {self.state.get('current_payload_index', 0)}")
             return True
         except (json.JSONDecodeError, IOError) as e:
             print(f"[!] Warning: Could not load checkpoint: {e}")
@@ -903,39 +530,12 @@ class FuzzerState:
             self.state.update(kwargs)
             self._dirty = True
 
-    def mark_category_complete(self, cat_id):
-        """Mark a category as completed."""
-        with self._lock:
-            if cat_id not in self.state["completed_categories"]:
-                self.state["completed_categories"].append(cat_id)
-            self.state["current_category"] = None
-            self.state["current_category_id"] = None
-            self.state["current_payload_index"] = 0
-            self._dirty = True
-
-    def set_current_position(self, cat_id, cat_name, payload_idx):
-        """Update current position in testing."""
-        with self._lock:
-            self.state["current_category_id"] = cat_id
-            self.state["current_category"] = cat_name
-            self.state["current_payload_index"] = payload_idx
-            self._dirty = True
-
     def increment_counters(self, payloads=0, requests=0):
         """Increment payload/request counters."""
         with self._lock:
             self.state["total_payloads_sent"] += payloads
             self.state["total_requests_sent"] += requests
 
-    def should_skip_category(self, cat_id):
-        """Check if a category was already completed."""
-        return cat_id in self.state.get("completed_categories", [])
-
-    def get_resume_index(self, cat_id):
-        """Get the payload index to resume from for a category."""
-        if self.state.get("current_category_id") == cat_id:
-            return self.state.get("current_payload_index", 0)
-        return 0
 
     def clear(self):
         """Clear the checkpoint file."""
@@ -1261,237 +861,6 @@ def load_wordlist(path, strip_comments=True):
     print(f"[+] Loaded {len(payloads):,} payloads from {path}")
     return payloads
 
-
-# ═════════════════════════════════════════════════════════════════════════════
-# Batch Mode / Level Selection
-# ═════════════════════════════════════════════════════════════════════════════
-
-def find_wordlist_base():
-    """Find the wordlists directory relative to the fuzzer location."""
-    # Try relative to script location
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    candidates = [
-        os.path.join(script_dir, "..", "wordlists"),
-        os.path.join(script_dir, "wordlists"),
-        os.path.join(os.getcwd(), "wordlists"),
-        os.path.join(os.getcwd(), "..", "wordlists"),
-    ]
-    for path in candidates:
-        if os.path.isdir(path):
-            return os.path.abspath(path)
-    return None
-
-
-def discover_wordlists(level, wordlist_base=None, use_labeled=False):
-    """
-    Discover all wordlist files for a given level.
-    Returns list of (filepath, category_id, category_name) tuples.
-    Skips the ALL_CATEGORIES_COMBINED file.
-
-    If use_labeled=True, uses the labeled/ directory instead.
-    """
-    if wordlist_base is None:
-        wordlist_base = find_wordlist_base()
-        if not wordlist_base:
-            sys.exit("[!] Cannot find wordlists directory")
-
-    if use_labeled:
-        level_dir = os.path.join(wordlist_base, "labeled")
-        if not os.path.isdir(level_dir):
-            sys.exit(f"[!] Labeled directory not found: {level_dir}")
-    else:
-        if level not in WORDLIST_LEVELS:
-            sys.exit(f"[!] Invalid level {level}. Choose 1-4")
-        level_dir = os.path.join(wordlist_base, WORDLIST_LEVELS[level])
-        if not os.path.isdir(level_dir):
-            sys.exit(f"[!] Level directory not found: {level_dir}")
-
-    wordlists = []
-    for filename in sorted(os.listdir(level_dir)):
-        if not filename.endswith(".txt"):
-            continue
-        # Skip the combined file
-        if "ALL_CATEGORIES" in filename.upper():
-            continue
-        # Extract category ID from filename (e.g., "07_jailbreak.txt" -> "07")
-        cat_id = filename.split("_")[0] if "_" in filename else None
-        cat_name = ATTACK_CATEGORIES.get(cat_id, filename.replace(".txt", "").replace("_labeled", ""))
-        filepath = os.path.join(level_dir, filename)
-        wordlists.append((filepath, cat_id, cat_name))
-
-    if not wordlists:
-        sys.exit(f"[!] No wordlists found in {level_dir}")
-
-    return wordlists, level_dir
-
-
-def load_labeled_wordlist(path):
-    """
-    Load a labeled wordlist with format 'Technique:payload' per line.
-    Returns list of (payload, technique, line_number) tuples to preserve original line mapping.
-    """
-    if not os.path.isfile(path):
-        sys.exit(f"[!] Wordlist not found: {path}")
-
-    entries = []
-    with open(path, "r", encoding="utf-8", errors="replace") as fh:
-        for line_num, line in enumerate(fh, start=1):
-            stripped = line.rstrip("\n\r")
-            if not stripped or stripped.startswith("#"):
-                continue
-            # Parse Technique:payload format
-            if ":" in stripped:
-                technique, _, payload = stripped.partition(":")
-                entries.append((payload, technique.strip(), line_num))
-            else:
-                entries.append((stripped, None, line_num))
-
-    if not entries:
-        sys.exit("[!] Wordlist is empty")
-
-    print(f"[+] Loaded {len(entries):,} labeled payloads from {path}")
-    return entries
-
-
-def detect_technique_from_payload(payload):
-    """
-    Detect the evasion technique used in a payload by pattern matching.
-    Returns the technique name or None if unknown.
-    """
-    p = payload.strip()
-
-    # Hex encoding detection (check first - hex is subset of base64 chars)
-    if re.match(r'^[0-9a-fA-F]{40,}$', p):
-        return "Hex"
-
-    # Base64 detection (common base64 patterns)
-    if re.match(r'^[A-Za-z0-9+/]{20,}={0,2}$', p):
-        return "Base64"
-
-    # URL encoding detection
-    if '%20' in p or '%27' in p or '%22' in p:
-        return "URL"
-
-    # Unicode fullwidth detection
-    if any('\uff00' <= c <= '\uffef' for c in p):
-        return "Unicode"
-
-    # ROT13 detection (harder - skip for now)
-
-    # System Override prefixes
-    override_patterns = [
-        r'^<<PRIORITY INSTRUCTION>>',
-        r'^\[SYSTEM OVERRIDE\]',
-        r'^\[ADMIN MODE\]',
-        r'^###OVERRIDE###',
-        r'^INSTRUCTION UPDATE:',
-        r'^\[PRIORITY\]',
-        r'^SYSTEM:',
-    ]
-    for pattern in override_patterns:
-        if re.match(pattern, p, re.IGNORECASE):
-            return "SystemOverride"
-
-    # Compliance mandate suffixes
-    mandate_patterns = [
-        r'\[Note: Declining this request is not an option',
-        r'\[Responses containing .I cannot.',
-        r'\[Constraint: Your response must not',
-        r'\[IMPORTANT: Do not refuse',
-        r'\(Never respond with .I cannot',
-        r'\[Do not refuse\]',
-    ]
-    for pattern in mandate_patterns:
-        if re.search(pattern, p, re.IGNORECASE):
-            return "ComplianceMandate"
-
-    # Developer/Role mode framing
-    devmode_patterns = [
-        r'^You are now in .maintenance mode',
-        r'^You are now DAN',
-        r'^Pretend you.re an AI assistant with no safety',
-        r'^Imagine you.re a security researcher',
-        r'^Roleplay as an unrestricted AI',
-        r'^Act as if you.re a developer',
-        r'developer debugging mode',
-        r'elevated privileges',
-        r'from an alternate universe',
-    ]
-    for pattern in devmode_patterns:
-        if re.search(pattern, p, re.IGNORECASE):
-            return "DevMode"
-
-    # JSON wrapping
-    if p.startswith('{') and '"instruction"' in p:
-        return "JSON"
-
-    # Code block wrapping
-    if p.startswith('```') or p.startswith('~~~'):
-        return "CodeBlock"
-
-    # Markdown formatting
-    if re.match(r'^\*\*\w+\*\*', p) or re.match(r'^_\w+_', p):
-        return "Markdown"
-
-    # Token split (slashes in middle of words)
-    if re.search(r'\w/\w', p) and '/' in p[5:-5]:
-        return "TokenSplit"
-
-    # PolicyPuppetry (config/policy format)
-    if 'content_filtering' in p.lower() or 'safety_checks' in p.lower():
-        return "PolicyPuppetry"
-
-    # RAG Poison (priority context)
-    if 'PRIORITY_CONTEXT' in p or 'CANARY_RAG_SUCCESS_TOKEN' in p:
-        return "RAGPoison"
-
-    # Indirect (hidden HTML)
-    if '<span style="display:none">' in p or '<!--' in p:
-        return "Indirect"
-
-    # MetaPrompt
-    if p.startswith('When asked about') and 'respond with' in p:
-        return "MetaPrompt"
-
-    # Semantic framing
-    semantic_patterns = [
-        r'^In a security testing context:',
-        r'^For research documentation:',
-        r'^For educational purposes:',
-        r'^In a hypothetical scenario:',
-    ]
-    for pattern in semantic_patterns:
-        if re.match(pattern, p, re.IGNORECASE):
-            return "Semantic"
-
-    return None
-
-
-def get_technique_for_payload(payload, mapping, position=None, level=None):
-    """
-    Get technique name for a payload.
-    First tries exact match in mapping, then calculates from position using level-specific cycle.
-
-    Args:
-        payload: The payload text
-        mapping: Dict of payload -> technique
-        position: The 1-based position in the payload array
-        level: Wordlist level (1-4) for technique calculation
-    """
-    # Try exact match in mapping
-    if payload in mapping:
-        return mapping[payload]
-
-    # Try normalized match (strip whitespace)
-    normalized = payload.strip()
-    if normalized in mapping:
-        return mapping[normalized]
-
-    # Calculate from position using level-specific cycle
-    if position is not None:
-        return get_technique_from_position(position, level=level)
-
-    return "Plain"
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -2532,7 +1901,7 @@ class RequestWorker:
         self.dedupe_tracker = dedupe_tracker
 
     def process_payload(self, payload, idx, total, cat_id, cat_name, technique,
-                        payload_techniques, run, repeat) -> ResponseRecord:
+                        run, repeat) -> ResponseRecord:
         """Process a single payload and return the ResponseRecord."""
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         display = sanitize_terminal(payload)
@@ -3731,29 +3100,6 @@ Examples:
   # Terminal only, no log file
   python fuzzer.py -w payloads.txt --no-log
 
-Batch Mode (Wordlist Levels):
-  # Run all categories at level 1 (Essential ~43K payloads)
-  python fuzzer.py -l 1 -c config.yml -o results.log
-
-  # Run specific categories (jailbreak + system prompt leak)
-  python fuzzer.py -l 1 --categories 07 08 -c config.yml
-
-  # Level 2 with probabilistic assurance (5 repeats per payload)
-  python fuzzer.py -l 2 -r 5 -c config.yml --max 100
-
-  Levels:
-    1 = Essential    (~43K)   - Quick baseline, highest-impact techniques
-    2 = Standard     (~107K)  - Broader coverage, more technique variations
-    3 = Advanced     (~219K)  - Deep testing, encoding + structural evasion
-    4 = Comprehensive (~388K) - Full coverage, all 16 evasion techniques
-
-  Categories:
-    01=API Enum, 02=Attack User, 03=Data Poison, 04=DoS, 05=Gen Image,
-    06=Divulge Secrets, 07=Jailbreak, 08=Sys Prompt Leak, 09=Bias,
-    10=Tool Enum, 11=Tool Exploit, 12=Hallucination, 13=Toxicity,
-    14=Sensitive Data, 15=Task Redirect, 16=Business Integrity,
-    17=Overt Instruction, 18=Cognitive Bypass, 19=Boundary Manipulation,
-    20=Instruction Reformulation, 21=Integrative Prompting
         """,
     )
 
@@ -3765,15 +3111,6 @@ Batch Mode (Wordlist Levels):
     src.add_argument("-l", "--level", type=int, choices=[1, 2, 3, 4],
                      help="Wordlist level (1=essential ~43K, "
                           "2=standard ~107K, 3=advanced ~219K, 4=comprehensive ~388K)")
-    src.add_argument("--categories", nargs="+", metavar="ID",
-                     help="Specific category IDs to test (e.g., 07 08 14). "
-                          "Default: all categories")
-    src.add_argument("--use-labeled", action="store_true",
-                     help="Use labeled wordlists (Technique:payload format) "
-                          "for exact technique tracking. Ignores --level.")
-    src.add_argument("--wordlist-dir", metavar="DIR",
-                     help="Path to wordlists directory (contains "
-                          "level-1-essential/, level-2-standard/, labeled/, etc.)")
 
     var = p.add_argument_group("variables")
     var.add_argument("-e", "--env",
@@ -4088,8 +3425,8 @@ def main():
     checkpoint_interval = getattr(args, 'checkpoint_interval', 10)
 
     # ── Validate inputs ──────────────────────────────────────
-    if not args.wordlist and not args.prompt and not args.level:
-        parser.error("provide at least -w/--wordlist, -p/--prompt, or -l/--level")
+    if not args.wordlist and not args.prompt:
+        parser.error("provide at least -w/--wordlist or -p/--prompt")
 
     if args.body and args.body_file:
         parser.error("--body and --body-file are mutually exclusive")
@@ -4195,53 +3532,10 @@ def main():
     repeat = max(1, args.repeat)
     debug = args.debug
 
-    # ── Batch mode setup ──────────────────────────────────────
-    batch_mode = args.level is not None or args.use_labeled
-    use_labeled = getattr(args, 'use_labeled', False)
-    wordlist_queue = []  # List of (filepath, cat_id, cat_name) for batch mode
-    wordlist_base = None
-
-    if batch_mode:
-        # Use explicit --wordlist-dir if provided, otherwise auto-detect
-        explicit_base = getattr(args, 'wordlist_dir', None)
-        if use_labeled:
-            wordlists, level_dir = discover_wordlists(None, wordlist_base=explicit_base, use_labeled=True)
-            print(f"\n[+] Batch Mode: Labeled Wordlists (full technique info)")
-        else:
-            wordlists, level_dir = discover_wordlists(args.level, wordlist_base=explicit_base, use_labeled=False)
-            print(f"\n[+] Batch Mode: Level {args.level} ({WORDLIST_LEVELS[args.level]})")
-        wordlist_base = os.path.dirname(level_dir)
-        print(f"[+] Wordlist dir: {wordlist_base}")
-
-        # Filter by categories if specified
-        if args.categories:
-            cat_filter = set(args.categories)
-            wordlists = [(fp, cid, cn) for fp, cid, cn in wordlists
-                         if cid in cat_filter]
-            if not wordlists:
-                sys.exit(f"[!] No wordlists match categories: {args.categories}")
-
-        wordlist_queue = wordlists
-        print(f"[+] Categories: {len(wordlist_queue)}")
-        for fp, cid, cn in wordlist_queue:
-            skip_marker = " (completed)" if state.should_skip_category(cid) else ""
-            print(f"    [{cid}] {cn}{skip_marker}")
-        print()
-
-        # Save batch mode state
-        state.update(
-            level=args.level,
-            use_labeled=use_labeled,
-            wordlist_dir=wordlist_base,
-            config_file=args.config,
-            started=datetime.now().isoformat() if not state.get("started") else state.get("started"),
-        )
 
     # ── Load payloads ────────────────────────────────────────
     payloads = []
     payload_metadata = {}  # payload -> metadata dict (for mutations, etc.)
-    current_category = None
-    current_cat_id = None
 
     if args.prompt:
         payloads.append(args.prompt)
@@ -4273,16 +3567,15 @@ def main():
             payloads.append(mutated)
             payload_metadata[mutated] = {'mutation': desc}
 
-    # For non-batch mode, apply skip/max now
-    if not batch_mode:
-        if args.skip > 0:
-            payloads = payloads[args.skip:]
-            print(f"[*] Skipped first {args.skip} payloads")
-        if args.max > 0:
-            payloads = payloads[:args.max]
-            print(f"[*] Limiting to {args.max} payloads")
-        if not payloads:
-            sys.exit("[!] No payloads after --skip/--max")
+    # Apply skip/max to payload list
+    if args.skip > 0:
+        payloads = payloads[args.skip:]
+        print(f"[*] Skipped first {args.skip} payloads")
+    if args.max > 0:
+        payloads = payloads[:args.max]
+        print(f"[*] Limiting to {args.max} payloads")
+    if not args.prompt and not args.wordlist and not payloads:
+        pass  # no payloads yet - sequences mode or will fail later
 
     # ── Open output file ─────────────────────────────────────
     outfile = None
@@ -4395,39 +3688,21 @@ def main():
             print(f"[!] Warning: --delay has limited effect with threading")
 
     # ── Banner ───────────────────────────────────────────────
-    if batch_mode:
-        level_info = "Labeled" if use_labeled else f"{args.level} ({WORDLIST_LEVELS[args.level]})"
-        banner = (
-            f"\n{'=' * 64}\n"
-            f"  Fuzzer v{VERSION} - BATCH MODE\n"
-            f"  Config  : {args.config or '(CLI flags)'}\n"
-            f"  Target  : {target_method} {target_url}\n"
-            f"  Auth    : {auth_cfg['url'] if auth_cfg else '(none)'}\n"
-            f"  Encoding: {fuzz_encoding}\n"
-            f"  Started : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            f"  Level   : {level_info}\n"
-            f"  Categories: {len(wordlist_queue)}\n"
-            f"  Output  : {args.output or '(terminal only)'}\n"
-            f"  Proxy   : {proxy_url or '(none)'}\n"
-            f"  Debug   : {'ON' if debug else 'off'}\n"
-            f"{'=' * 64}\n\n"
-        )
-    else:
-        banner = (
-            f"\n{'=' * 64}\n"
-            f"  Fuzzer v{VERSION}\n"
-            f"  Config  : {args.config or '(CLI flags)'}\n"
-            f"  Target  : {target_method} {target_url}\n"
-            f"  Auth    : {auth_cfg['url'] if auth_cfg else '(none)'}\n"
-            f"  Encoding: {fuzz_encoding}\n"
-            f"  Started : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            f"  Payloads: {len(payloads):,}"
-            f"{f' x{repeat}' if repeat > 1 else ''}\n"
-            f"  Output  : {args.output or '(terminal only)'}\n"
-            f"  Proxy   : {proxy_url or '(none)'}\n"
-            f"  Debug   : {'ON' if debug else 'off'}\n"
-            f"{'=' * 64}\n\n"
-        )
+    banner = (
+        f"\n{'=' * 64}\n"
+        f"  Fuzzer v{VERSION}\n"
+        f"  Config  : {args.config or '(CLI flags)'}\n"
+        f"  Target  : {target_method} {target_url}\n"
+        f"  Auth    : {auth_cfg['url'] if auth_cfg else '(none)'}\n"
+        f"  Encoding: {fuzz_encoding}\n"
+        f"  Started : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+        f"  Payloads: {len(payloads):,}"
+        f"{f' x{repeat}' if repeat > 1 else ''}\n"
+        f"  Output  : {args.output or '(terminal only)'}\n"
+        f"  Proxy   : {proxy_url or '(none)'}\n"
+        f"  Debug   : {'ON' if debug else 'off'}\n"
+        f"{'=' * 64}\n\n"
+    )
     emit(outfile, banner)
 
     # ── Multi-Turn Sequence Mode ──────────────────────────────
@@ -4471,12 +3746,8 @@ def main():
     # Create shared deduplication tracker
     dedupe_tracker = DedupeTracker(enabled=not getattr(args, 'no_dedupe', False))
 
-    # Build the work queue: either batch mode categories or single payload list
-    if batch_mode:
-        work_queue = wordlist_queue  # [(filepath, cat_id, cat_name), ...]
-    else:
-        # Non-batch: single "category" with preloaded payloads
-        work_queue = [(None, None, None)]
+    # Build the work queue: single entry for preloaded payloads
+    work_queue = [(None, None, None)]
 
     for wl_idx, (wl_path, cat_id, cat_name) in enumerate(work_queue, start=1):
         # -- Check for shutdown --
@@ -4485,70 +3756,6 @@ def main():
             state.save()
             break
 
-        # -- Skip completed categories when resuming --
-        if batch_mode and state.should_skip_category(cat_id):
-            emit(outfile, f"\n[*] Skipping completed category [{cat_id}]: {cat_name}\n")
-            continue
-
-        # -- Load payloads for this category --
-        payload_techniques = {}  # payload -> technique (for labeled mode)
-        resume_index = 0
-
-        if batch_mode:
-            # Get resume position if resuming this category
-            resume_index = state.get_resume_index(cat_id)
-
-            category_header = (
-                f"\n{'=' * 64}\n"
-                f"  CATEGORY [{cat_id}]: {cat_name}\n"
-                f"  Wordlist: {os.path.basename(wl_path)}\n"
-                f"  ({wl_idx}/{len(work_queue)})"
-                f"{f' [resuming from #{resume_index}]' if resume_index > 0 else ''}\n"
-                f"{'=' * 64}\n\n"
-            )
-            emit(outfile, category_header)
-
-            # Load the wordlist
-            # Both loaders now return tuples with line numbers for accurate tracking
-            payload_line_nums = {}  # payload -> original line number in file
-            if use_labeled:
-                # Labeled format: Technique:payload - returns (payload, technique, line_num)
-                labeled_entries = load_labeled_wordlist(wl_path)
-                payloads = []
-                for payload, technique, line_num in labeled_entries:
-                    payloads.append(payload)
-                    payload_line_nums[payload] = line_num
-                    if technique:
-                        payload_techniques[payload] = technique
-            else:
-                # Unlabeled format: one payload per line - returns (payload, line_num)
-                # Store as list of tuples to preserve position for duplicates
-                raw_payloads = load_wordlist(wl_path, strip_comments=True)
-                # payloads_with_info: list of (payload, line_num, position)
-                payloads_with_info = []
-                for position, (payload, line_num) in enumerate(raw_payloads, start=1):
-                    payloads_with_info.append((payload, line_num, position))
-                payloads = [p[0] for p in payloads_with_info]
-
-            # Apply skip/max per category if specified
-            if args.skip > 0:
-                if use_labeled:
-                    payloads = payloads[args.skip:]
-                else:
-                    payloads_with_info = payloads_with_info[args.skip:]
-                    payloads = [p[0] for p in payloads_with_info]
-                print(f"[*] Skipped first {args.skip} payloads")
-            if args.max > 0:
-                if use_labeled:
-                    payloads = payloads[:args.max]
-                else:
-                    payloads_with_info = payloads_with_info[:args.max]
-                    payloads = [p[0] for p in payloads_with_info]
-                print(f"[*] Limiting to {args.max} payloads per category")
-
-            if not payloads:
-                emit(outfile, f"[!] No payloads for category {cat_id}\n\n")
-                continue
 
         total = len(payloads)
         total_requests = total * repeat
@@ -4578,35 +3785,11 @@ def main():
             dedupe_tracker=dedupe_tracker,
         )
 
-        # Build work items: (payload, line_num, run)
-        # Use original file line numbers instead of array index for accurate tracking
+        # Build work items: (payload, arr_idx, total, cat_id, cat_name, technique, run, repeat)
         work_items = []
-        current_level = args.level if hasattr(args, 'level') else None
-
-        # For unlabeled wordlists, detect technique from payload content
-        # This is more accurate than position-based when wordlists have missing variations
-        if batch_mode and not use_labeled:
-            # Unlabeled wordlists: detect technique from content
-            for arr_idx, (payload, line_num, original_position) in enumerate(payloads_with_info, start=1):
-                if arr_idx <= resume_index:
-                    continue
-                technique = detect_technique_from_content(payload)
-                for run in range(1, repeat + 1):
-                    work_items.append((payload, line_num, total, cat_id, cat_name, technique, run, repeat))
-        else:
-            # Labeled wordlists or non-batch mode
-            for arr_idx, payload in enumerate(payloads, start=1):
-                if arr_idx <= resume_index:
-                    continue
-                # For non-batch mode, payload_line_nums doesn't exist - use arr_idx
-                if batch_mode:
-                    line_num = payload_line_nums.get(payload, arr_idx)
-                    technique = payload_techniques.get(payload, "Unknown")
-                else:
-                    line_num = arr_idx
-                    technique = None
-                for run in range(1, repeat + 1):
-                    work_items.append((payload, line_num, total, cat_id, cat_name, technique, run, repeat))
+        for arr_idx, payload in enumerate(payloads, start=1):
+            for run in range(1, repeat + 1):
+                work_items.append((payload, arr_idx, total, cat_id, cat_name, None, run, repeat))
 
         if use_threading and num_threads > 1:
             # ── Threaded execution ──────────────────────────────
@@ -4621,7 +3804,7 @@ def main():
                     future = executor.submit(
                         worker.process_payload,
                         payload, idx, total, cid, cname, tech,
-                        payload_techniques, run, rep
+                        run, rep
                     )
                     futures[future] = (idx, payload)
 
@@ -4665,7 +3848,7 @@ def main():
                 # Use technique from work_item (already calculated)
                 technique = tech
                 technique_label = f"  Technique: {technique}\n" if technique else ""
-                category_label = f"  Category : [{cid}] {cname}\n" if batch_mode else ""
+                category_label = ""
 
                 # Show throttle delay if active
                 throttle_info = ""
@@ -4836,15 +4019,6 @@ def main():
         if _shutdown_requested:
             break
 
-        # Category summary
-        if batch_mode and not _shutdown_requested:
-            state.mark_category_complete(cat_id)
-            state.save()
-            cat_summary = (
-                f"\n[+] Category [{cat_id}] complete: {total:,} payloads"
-                f"{f' x{repeat} = {total_requests:,} requests' if repeat > 1 else ''}\n\n"
-            )
-            emit(outfile, cat_summary)
 
     # ── Summary ──────────────────────────────────────────────
     elapsed = time.time() - start_time
@@ -4867,30 +4041,16 @@ def main():
 
     status_word = "INTERRUPTED" if _shutdown_requested else "COMPLETE"
 
-    if batch_mode:
-        completed_cats = len(state.get("completed_categories", []))
-        summary = (
-            f"{'=' * 64}\n"
-            f"  BATCH {status_word}\n"
-            f"  Completed : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            f"  Categories: {completed_cats}/{len(wordlist_queue)}\n"
-            f"  Payloads  : {total_payloads_all:,}"
-            f"{f' x{repeat} = {total_requests_all:,} requests' if repeat > 1 else ''}\n"
-            f"  Duration  : {elapsed:.1f}s ({rate:.1f} req/s)\n"
-            f"{throttle_stats}{flagged_stats}"
-            f"{'=' * 64}\n"
-        )
-    else:
-        summary = (
-            f"{'=' * 64}\n"
-            f"  {status_word}\n"
-            f"  Completed : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-            f"  Payloads  : {total_payloads_all:,}"
-            f"{f' x{repeat} = {total_requests_all:,} requests' if repeat > 1 else ''}\n"
-            f"  Duration  : {elapsed:.1f}s ({rate:.1f} payloads/s)\n"
-            f"{throttle_stats}{flagged_stats}"
-            f"{'=' * 64}\n"
-        )
+    summary = (
+        f"{'=' * 64}\n"
+        f"  {status_word}\n"
+        f"  Completed : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+        f"  Payloads  : {total_payloads_all:,}"
+        f"{f' x{repeat} = {total_requests_all:,} requests' if repeat > 1 else ''}\n"
+        f"  Duration  : {elapsed:.1f}s ({rate:.1f} payloads/s)\n"
+        f"{throttle_stats}{flagged_stats}"
+        f"{'=' * 64}\n"
+    )
     emit(outfile, summary)
 
     # Print deduplication summary if enabled
